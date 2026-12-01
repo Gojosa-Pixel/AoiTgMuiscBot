@@ -4,7 +4,7 @@
 
 from typing import Union
 
-from config import GITHUB_REPO, SUPPORT_CHANNEL, SUPPORT_GROUP
+from config import SUPPORT_CHANNEL, SUPPORT_GROUP
 from AoiMusic import app
 from AoiMusic.utils.rich_msg import (
     rich_button,
@@ -50,14 +50,11 @@ def private_panel(_, BOT_USERNAME, OWNER: Union[bool, int] = None):
     rows += rich_button_row(
         rich_button(_["ST_B_6"], callback_data="LG", style="", emoji="GLOBE_LANG"),
     )
-    # Row 4: Dev & Repo
-    dev_repo = []
+    # Row 4: Dev
     if OWNER:
-        dev_repo.append(rich_user_button(_["S_B_7"], int(OWNER), style="", emoji="CROWN_OWNER"))
-    if GITHUB_REPO:
-        dev_repo.append(rich_url_button(_["S_B_6"], f"{GITHUB_REPO}", style="", emoji="LINK"))
-    if dev_repo:
-        rows += rich_button_row(*dev_repo)
+        rows += rich_button_row(
+            rich_user_button(_["S_B_7"], int(OWNER), style="", emoji="CROWN_OWNER"),
+        )
     # Row 5: Commands
     rows += rich_button_row(
         rich_button(_["S_B_8"], callback_data="settings_back_helper", style="primary", emoji="GRID"),
