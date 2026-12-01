@@ -18,7 +18,7 @@ from AoiMusic import LOGGER
 from AoiMusic.misc import db
 from AoiMusic.utils.database import autoplay_cache, is_autoplay
 from AoiMusic.utils.inline.play import get_progress_bar
-from AoiMusic.utils.premium_emoji import BLANK_BTN_TEXT, pe
+from AoiMusic.utils.premium_emoji import pe
 from AoiMusic.utils.rich_msg import (
     RichMystic,
     edit_rich,
@@ -110,22 +110,18 @@ def _toggle_button(chat_id: int, playing: bool = True) -> str:
     return rich_button("ʀᴇsᴜᴍᴇ", callback_data=f"ADMIN Pp|{chat_id}", style="success", emoji="PLAY")
 
 
-def _toggle_icon_button(chat_id: int, playing: bool = True) -> str:
-    """Single Pause/Resume icon-only toggle button for Row 2."""
+def _toggle_control_button(chat_id: int, playing: bool = True) -> str:
+    """Text-based Pause/Resume control for clients that hide custom emoji."""
     if playing and db.get(chat_id):
         return rich_button(
-            BLANK_BTN_TEXT,
+            "ᴘᴀᴜsᴇ",
             callback_data=f"ADMIN Pp|{chat_id}",
             style="primary",
-            emoji="PAUSE",
-            icon_only=True,
         )
     return rich_button(
-        BLANK_BTN_TEXT,
+        "ʀᴇsᴜᴍᴇ",
         callback_data=f"ADMIN Pp|{chat_id}",
         style="success",
-        emoji="PLAY",
-        icon_only=True,
     )
 
 
@@ -154,12 +150,13 @@ def _rows(chat_id: int, videoid, elapsed: float, total_sec: float, playing: bool
             emoji="TIMER",
         )
     )
-    # Row 2: 4-icon controls row (Pause/Resume toggle | Replay | Skip | Stop)
+    # Row 2: Text-based controls (Pause/Resume | Replay | Skip | Stop).
+    # Avoid icon-only custom emoji buttons, which can appear blank on some clients.
     rows += rich_button_row(
-        _toggle_icon_button(chat_id, playing=playing),
-        rich_button(BLANK_BTN_TEXT, callback_data=f"ADMIN Replay|{chat_id}", style="primary", emoji="REPEAT", icon_only=True),
-        rich_button(BLANK_BTN_TEXT, callback_data=f"ADMIN Skip|{chat_id}", style="primary", emoji="NEXT_TRACK", icon_only=True),
-        rich_button(BLANK_BTN_TEXT, callback_data=f"ADMIN Stop|{chat_id}", style="danger", emoji="STOP", icon_only=True),
+        _toggle_control_button(chat_id, playing=playing),
+        rich_button("ʀᴇᴘʟᴀʏ", callback_data=f"ADMIN Replay|{chat_id}", style="primary"),
+        rich_button("sᴋɪᴘ", callback_data=f"ADMIN Skip|{chat_id}", style="primary"),
+        rich_button("sᴛᴏᴘ", callback_data=f"ADMIN Stop|{chat_id}", style="danger"),
     )
     # Row 3: Playlist + compact Autoplay toggle
     rows += rich_button_row(
