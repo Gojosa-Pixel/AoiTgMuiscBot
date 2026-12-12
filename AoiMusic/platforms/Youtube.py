@@ -634,7 +634,7 @@ class YouTube:
         api_base = (
             getattr(config, "LIVE_API_URL", "")
             or getattr(config, "MEDIA_API_URL", "")
-            or "https://host-repository.vercel.app"
+            or "https://www.aoinetwork.in"
         ).strip().rstrip("/")
         api_key = (
             getattr(config, "LIVE_API_KEY", "")
@@ -816,14 +816,14 @@ class YouTube:
         Endpoints:
             GET {MEDIA_API_URL}/api/audio/{video_id}  (MP3)
             GET {MEDIA_API_URL}/api/video/{video_id}  (MP4)
-        Auth: X-API-Key header (MEDIA_API_KEY).
+        Auth: key query parameter (AoiNetwork JSON API), with X-API-Key header as well.
 
         Results are cached in-memory for a short TTL (up to 5 minutes, bounded
         by the backend's expires_in) and deduplicated per (video_id, media_type)
         so fallback chains (stream -> download) and prefetch reuse the same URL
         instead of consuming multiple API quota units for a single play.
         """
-        api_base = (getattr(config, "MEDIA_API_URL", "") or "https://host-repository.vercel.app").strip().rstrip("/")
+        api_base = (getattr(config, "MEDIA_API_URL", "") or "https://www.aoinetwork.in").strip().rstrip("/")
         api_key = (getattr(config, "MEDIA_API_KEY", "") or "").strip()
         if not api_base or not api_key:
             raise RuntimeError("MEDIA_API_URL or MEDIA_API_KEY is not configured")
@@ -864,6 +864,7 @@ class YouTube:
                 try:
                     async with session.get(
                         url,
+                        params={"key": api_key},
                         headers={"X-API-Key": api_key},
                         timeout=aiohttp.ClientTimeout(total=65),
                     ) as resp:
@@ -944,7 +945,7 @@ class YouTube:
             part_path = f"{out_path}.part"
             try:
                 session = await self._get_http_session()
-                api_base = (getattr(config, "MEDIA_API_URL", "") or "https://host-repository.vercel.app").strip().rstrip("/")
+                api_base = (getattr(config, "MEDIA_API_URL", "") or "https://www.aoinetwork.in").strip().rstrip("/")
                 for attempt in range(3):
                     try:
                         now = time.monotonic()
