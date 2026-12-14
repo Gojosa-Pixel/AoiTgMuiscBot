@@ -49,7 +49,7 @@
     },
     "MEDIA_API_URL": {
       "description": "Aoi Music API base URL",
-      "value": https://www.aoinetwork.in
+      "value": "https://www.aoinetwork.in",
       "required": false
     },
     "MEDIA_API_KEY": {
